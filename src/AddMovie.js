@@ -9,13 +9,12 @@ function AddMovie() {
     description: "",
     posterURL: "",
     rating: "",
+    trailerURL: "", // New field
   });
 
   const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
@@ -45,6 +44,7 @@ function AddMovie() {
           required
           style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
         />
+
         <textarea
           name="description"
           placeholder="Description"
@@ -53,15 +53,27 @@ function AddMovie() {
           required
           style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
         />
+
         <input
           type="url"
           name="posterURL"
-          placeholder="Poster URL"
+          placeholder="Poster Image URL"
           value={formData.posterURL}
           onChange={handleChange}
           required
           style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
         />
+
+        <input
+          type="url"
+          name="trailerURL"
+          placeholder="YouTube Embed Link"
+          value={formData.trailerURL}
+          onChange={handleChange}
+          required
+          style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
+        />
+
         <input
           type="number"
           name="rating"
@@ -74,6 +86,7 @@ function AddMovie() {
           step="0.1"
           style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
         />
+
         <button type="submit" style={{ padding: "10px 15px" }}>
           Add Movie
         </button>

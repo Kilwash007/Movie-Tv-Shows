@@ -6,12 +6,9 @@ function MovieDetails() {
   const [movie, setMovie] = useState(null);
 
   useEffect(() => {
-    const storedMovies = localStorage.getItem("movies");
-    if (storedMovies) {
-      const movies = JSON.parse(storedMovies);
-      const foundMovie = movies.find((m) => m.id === id);
-      setMovie(foundMovie);
-    }
+    const storedMovies = JSON.parse(localStorage.getItem("movies")) || [];
+    const found = storedMovies.find((m) => m.id === id);
+    setMovie(found);
   }, [id]);
 
   if (!movie) {
@@ -19,25 +16,58 @@ function MovieDetails() {
   }
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={styles.container}>
       <h2>{movie.title}</h2>
-      <img
-        src={movie.posterURL}
-        alt={movie.title}
-        style={{ width: "300px", borderRadius: "8px" }}
-      />
+      <img src={movie.posterURL} alt={movie.title} style={styles.poster} />
       <p>
         <strong>Description:</strong> {movie.description}
       </p>
       <p>
-        <strong>Rating:</strong> ⭐ {movie.rating}
+        <strong>Rating:</strong> ⭐ {movie.rating}/10
       </p>
 
+      {movie.trailerURL && (
+        <div style={styles.trailerWrapper}>
+          <h3>Trailer</h3>
+          <iframe
+            width="560"
+            height="315"
+            src={movie.trailerURL}
+            title="YouTube trailer"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
+      )}
+
       <Link to="/">
-        <button style={{ marginTop: "20px" }}>Back to List</button>
+        <button style={styles.button}>← Back to Home</button>
       </Link>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    padding: "20px",
+    maxWidth: "700px",
+    margin: "0 auto",
+  },
+  poster: {
+    width: "100%",
+    maxWidth: "400px",
+    borderRadius: "8px",
+    marginBottom: "20px",
+  },
+  trailerWrapper: {
+    marginTop: "20px",
+  },
+  button: {
+    marginTop: "30px",
+    padding: "10px 15px",
+    fontSize: "16px",
+  },
+};
 
 export default MovieDetails;
